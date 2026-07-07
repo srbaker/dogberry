@@ -1,0 +1,9 @@
+# Bundler (installs locally per mise.toml BUNDLE_PATH)
+/vendor/bundle
+/.bundle
+
+# Transient clone/work dirs
+/tmp/
+
+# macOS
+.DS_Store

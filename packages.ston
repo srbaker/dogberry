@@ -1,0 +1,5 @@
+"Dogberry source of truth — a STON array of package git URLs.
+ Add a package by PR: insert its HTTPS .git URL in alphabetical order.
+ Rules (enforced by bin/validate): HTTPS only, .git suffix, sorted, unique, reachable."
+[
+]

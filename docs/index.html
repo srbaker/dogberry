@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dogberry — a package index for Rowan</title>
+  <meta name="description" content="Dogberry is a searchable index of Rowan packages for Smalltalk / GemStone. Browse packages, read metadata, and copy git URLs." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Dogberry home">
+      <img class="brand-logo" src="dogberry-logo.png" alt="" width="40" height="40" />
+      <span class="brand-name">Dogberry</span>
+    </a>
+    <p class="tagline">A package index for <a href="https://github.com/GemTalk/Rowan">Rowan</a></p>
+    <a class="header-link" href="https://github.com/GemTalk/Rowan">Add a package →</a>
+  </header>
+
+  <main>
+    <section class="search-bar">
+      <label class="search-field">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search packages, descriptions, authors, keywords…" autocomplete="off" aria-label="Search packages" />
+      </label>
+      <div class="chips" id="keyword-chips" aria-label="Filter by keyword"></div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+    </section>
+
+    <section class="grid" id="grid" aria-label="Packages"></section>
+
+    <p class="empty" id="empty" hidden>No packages match your search.</p>
+  </main>
+
+  <!-- Detail panel -->
+  <div class="panel-backdrop" id="panel-backdrop" hidden></div>
+  <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-name" hidden>
+    <button class="panel-close" id="panel-close" aria-label="Close">×</button>
+    <div class="panel-body" id="panel-body"><!-- filled by JS --></div>
+  </aside>
+
+  <footer class="site-footer">
+    <p>
+      Dogberry — the Atlantic-Canadian name for the rowan berry.
+      Metadata is served as <a href="index.ston">STON</a> and <a href="index.json">JSON</a>.
+    </p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

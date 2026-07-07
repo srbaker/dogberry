@@ -1,0 +1,1 @@
+window.DOGBERRY_DATA = [];

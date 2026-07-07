@@ -1,0 +1,46 @@
+name: build
+
+# Rebuild the static index whenever the source of truth or build logic changes
+# on main, and commit the regenerated docs/ back so GitHub Pages serves it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages.ston"
+      - "lib/**"
+      - "bin/**"
+      - "docs/index.html"
+      - "docs/style.css"
+      - "docs/app.js"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Build index
+        run: bundle exec bin/build
+
+      - name: Commit regenerated docs/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- docs; then
+            echo "No changes to docs/."
+          else
+            git add docs
+            git commit -m "build: regenerate index [skip ci]"
+            git push
+          fi

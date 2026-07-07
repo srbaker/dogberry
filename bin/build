@@ -1,0 +1,9 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Rebuilds docs/ from packages.ston. Run from the repo root (or anywhere; it
+# resolves the repo root relative to this script).
+require_relative "../lib/dogberry/build"
+
+root = File.expand_path("..", __dir__)
+exit Dogberry::Build.run(root: root)

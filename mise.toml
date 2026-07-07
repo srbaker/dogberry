@@ -1,0 +1,6 @@
+[tools]
+ruby = "4.0.5"
+
+[env]
+# Keep bundler installs local to the project so CI and dev match.
+BUNDLE_PATH = "vendor/bundle"

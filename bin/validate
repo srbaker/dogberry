@@ -1,0 +1,10 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Validates packages.ston. Exits non-zero on any violation (drives the PR check).
+# Pass --no-reachable to skip the network reachability check (faster local runs).
+require_relative "../lib/dogberry/validate"
+
+root = File.expand_path("..", __dir__)
+check_reachable = !ARGV.include?("--no-reachable")
+exit Dogberry::Validate.run(root: root, check_reachable: check_reachable)
