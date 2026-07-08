@@ -1,1 +1,1 @@
-window.DOGBERRY_DATA = [];
+window.DOGBERRY_DATA = [{"name":"Seaside","version":"unreleased","description":"Seaside 3.6.0 for GemStone/S 3.7: one load brings the GLASS compat layer, Grease, Zinc, GemServer, and the full Seaside runtime with the Zinc adaptor","author":"","license":"","keywords":[],"gitUrl":"https://github.com/srbaker/seaside-rowan.git"}];

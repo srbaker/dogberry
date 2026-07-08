@@ -39,7 +39,7 @@ module Dogberry
         index_meta = package_index(spec)
 
         name = resolve_name(spec, index_meta)
-        detail = build_detail(name, version, index_meta)
+        detail = build_detail(name, version, index_meta, spec_comment: dig(spec, :comment))
         index = detail.slice(*INDEX_FIELDS)
 
         Result.new(index_record: index, detail_record: detail, warnings: @warnings)
@@ -121,9 +121,12 @@ module Dogberry
       File.basename(@git_url.to_s.sub(/\.git\z/, ""))
     end
 
-    def build_detail(name, version, meta)
+    def build_detail(name, version, meta, spec_comment: nil)
       meta ||= {}
-      required(meta, :description)
+      # Description falls back to the spec's #comment when packageIndex omits it,
+      # so a repo that hasn't added the index block still gets a useful blurb.
+      description = fetch(meta, :description) || spec_comment
+      warn_about("packageIndex is missing required 'description'") if blank?(description)
       required(meta, :author)
       required(meta, :license)
 
@@ -132,7 +135,7 @@ module Dogberry
       {
         name: name,
         version: version || "unreleased",
-        description: fetch(meta, :description) || "",
+        description: description || "",
         author: author || "",
         authorEmail: author_email,
         license: fetch(meta, :license) || "",
@@ -158,10 +161,11 @@ module Dogberry
     end
 
     def required(meta, key)
-      value = fetch(meta, key)
-      return unless value.nil? || value.to_s.strip.empty?
+      warn_about("packageIndex is missing required '#{key}'") if blank?(fetch(meta, key))
+    end
 
-      warn_about("packageIndex is missing required '#{key}'")
+    def blank?(value)
+      value.nil? || value.to_s.strip.empty?
     end
 
     # Fetch a key that may be stored as a Symbol (#key) or String ('key').
