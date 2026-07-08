@@ -1,0 +1,15 @@
+{
+  #name : 'HelloSeaside',
+  #version : 'unreleased',
+  #description : 'Seaside Hello World; requires the Seaside project.',
+  #author : '',
+  #authorEmail : nil,
+  #license : '',
+  #keywords : [],
+  #homepage : nil,
+  #documentation : nil,
+  #iconUrl : nil,
+  #deprecated : false,
+  #repository : 'https://github.com/srbaker/hello-seaside-rowan.git',
+  #gitUrl : 'https://github.com/srbaker/hello-seaside-rowan.git'
+}
