@@ -1,10 +1,10 @@
 name: build
 
 # Rebuild the static index whenever the source of truth or build logic changes
-# on main, and commit the regenerated docs/ back so GitHub Pages serves it.
+# on master, and commit the regenerated docs/ back so GitHub Pages serves it.
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - "packages.ston"
       - "lib/**"

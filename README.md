@@ -17,7 +17,7 @@ GemStone/S application can each read the shape they prefer.
    [rugged](https://github.com/libgit2/rugged)/libgit2), reads its Rowan load
    spec, extracts index metadata, and resolves the version from the latest git
    tag.
-3. **Output:** committed into [`docs/`](docs/) on `main` and served by GitHub
+3. **Output:** committed into [`docs/`](docs/) on `master` and served by GitHub
    Pages. No server, no database, no branch juggling.
 
 ## Package metadata
@@ -81,7 +81,7 @@ lib/dogberry/            metadata extraction, build, validate
 bin/build, bin/validate  entry points
 test/                    minitest suites
 docs/                    GitHub Pages root (static site + generated data)
-.github/workflows/       validate (on PR) + build (on merge to main)
+.github/workflows/       validate (on PR) + build (on merge to master)
 ```
 
 ## License
